@@ -1,0 +1,44 @@
+# Replumbed Mods
+
+[![Discord](https://img.shields.io/discord/1576040809227227343?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/Rhee3R4sZH)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/rengar)
+
+Characters, levels and texture packs for [Replumbed](https://github.com/gminustwo/replumbed), the PC port of New Super Mario Bros. for the
+Nintendo DS: **[gminustwo.github.io/mods](https://gminustwo.github.io/mods/)**
+
+In Replumbed 0.0.8 or newer they are on the start screen's "Mods" page, under "Get mods": "Download" installs one, "Remove" takes it off
+again. A download from the site can also be dropped on the start screen.
+
+## Adding a mod
+
+[Submit it with the form](https://github.com/gminustwo/mods/issues/new?template=submit-mod.yml), or open a pull request with a folder
+`replumbed/NAME/`:
+
+- `mod.json`: see [Bolt's](replumbed/bolt/mod.json). `kind` is `character`, `level` or `textures`; `about` is the line in the list, at most 70
+  letters; `credits` and `ai` (what was made with AI) can be left out.
+- The mod as a `.zip` of at most 95 MB: a finished `.nsmbcharacter`, patches (`.xdelta`, `.bps`, `.ups`, `.ips`, `.ppf`, `.nmp`), or a texture
+  pack's `.nsmbhd`. A `.txt` or `.md` may be beside them.
+- 1 to 6 pictures of the mod itself, 1280 x 720 or larger. The first one is in the list.
+
+For an update, replace the `.zip` and change `version` and `date`: Replumbed then offers it to those who have the mod.
+
+`python build.py` (needs Pillow) checks everything and makes the site in `_site`; the same runs for every pull request. What gets merged into
+`main` is on the site a minute later.
+
+## Rules
+
+- Only what you made yourself, or may share. Say whose work is in it.
+- No ROMs, no save files, and no models, textures, music or sounds taken from a game. The packs that Replumbed makes from your copies of the
+  newer games, and characters made from a game's disc, stay on your own PC.
+- Every mod is looked at before it goes up, and can be taken down.
+
+## Reporting a problem
+
+[Report a mod](https://github.com/gminustwo/mods/issues/new?template=problem.yml) that doesn't work or has something in it that isn't its
+author's. If it doesn't work, add the log from the session where it happened: each start writes a new file in `user/logs` next to the program (on
+Android and macOS, in the app's data folder), so take the one with the right time in its name. Bugs in Replumbed itself go to
+[its own issues](https://github.com/gminustwo/replumbed/issues).
+
+## License
+
+The site's own code is under the [GPL-3.0](LICENSE), its font, Inter, under the [OFL](site/fonts/OFL.txt). Each mod belongs to who made it.

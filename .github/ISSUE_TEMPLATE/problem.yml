@@ -1,0 +1,28 @@
+name: Report a mod
+description: A mod here doesn't work, is damaged, or has something in it that isn't its author's
+labels: [problem]
+body:
+  - type: input
+    id: mod
+    attributes:
+      label: Which mod
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is wrong
+      options: [It doesn't work, It has something of mine or of a game in it, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: What happens, or what is in it
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: The log, if it doesn't work
+      description: From the session where it happened. Each start writes a new file in user/logs next to the program (Android and macOS, the app's data folder); drag in the one with the right time in its name.

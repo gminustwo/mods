@@ -1,0 +1,6 @@
+/_site/
+__pycache__/
+# (never here: games, saves, keys)
+*.nds
+*.sav
+*.keys

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A bug in Replumbed itself
+    url: https://github.com/gminustwo/replumbed/issues/new/choose
+    about: Anything that also happens without the mod goes to Replumbed's own issues.
+  - name: Feature request
+    url: https://github.com/gminustwo/replumbed/discussions/new?category=feature-requests
+    about: Ideas for the program or for this site, where others can upvote them.

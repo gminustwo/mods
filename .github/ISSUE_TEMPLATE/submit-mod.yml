@@ -1,0 +1,63 @@
+name: Submit a mod
+description: A character, levels or a texture pack that you made for Replumbed
+title: "Mod: "
+labels: [mod]
+body:
+  - type: markdown
+    attributes:
+      value: Every mod is looked at before it goes on the site. You can also open a pull request; the README says what goes in it.
+  - type: input
+    id: name
+    attributes:
+      label: Name and version
+      placeholder: Bolt the Robot, 1.0
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Your name as it should be shown
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Character, Levels or a whole game (a patch), Texture pack]
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: Description
+      description: One short line for the list (at most 70 letters), then as much as you like. For levels, say which release of the game the patch is for.
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: The mod and its pictures
+      description: Drag in a .zip of at most 25 MB (for a larger one, a link) and 1 to 6 pictures of the mod itself, 1280 x 720 or larger.
+    validations:
+      required: true
+  - type: textarea
+    id: credits
+    attributes:
+      label: Credits
+      description: Whose models, sounds or tools are in it, and where they allow that.
+  - type: input
+    id: ai
+    attributes:
+      label: Use of AI
+      description: What was made with it, if anything. This is shown with the mod.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I made it, or have permission to share everything in it.
+          required: true
+        - label: It has no ROM, save file, or models, textures, music or sounds taken from a game.
+          required: true
+        - label: It may be downloaded for free from this site and from inside Replumbed.
+          required: true

@@ -1,0 +1,15 @@
+{
+  "name": "Bolt the Robot",
+  "author": "rengar",
+  "kind": "character",
+  "version": "1.0",
+  "date": "2026-12-31",
+  "about": "A small robot with four looks and sounds of its own",
+  "description": [
+    "Play New Super Mario Bros. as Bolt, a small robot with a glowing screen for a face.",
+    "Bolt has a look of its own for the Fire Flower, the blue shell and the Starman, and beeps and whirs in place of Mario's voice. Its face is in the HUD, its flag goes up at the end of a castle, and a level ends with \"Bolt Clear\"."
+  ],
+  "file": "Bolt.zip",
+  "pictures": ["1.png", "2.png"],
+  "ai": "The model and its sounds were made with Claude (scripts for Blender and Python)."
+}
