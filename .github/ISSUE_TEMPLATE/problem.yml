@@ -2,6 +2,14 @@ name: Report a mod
 description: A mod here doesn't work, is damaged, or has something in it that isn't its author's
 labels: [problem]
 body:
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options: [Replumbed]
+      default: 0
+    validations:
+      required: true
   - type: input
     id: mod
     attributes:

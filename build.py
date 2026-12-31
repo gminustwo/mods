@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Checks every mod and makes the site: python build.py [OUT] (_site). With an error nothing is made.
 
-GAME/ID/mod.json is a mod, with its .zip and pictures beside it (README.md says what goes in). For each game there is
-GAME/catalog.json, which the program's "Get mods" page reads:
+GAME/ID/mod.json is a mod, with its .zip and pictures beside it (README.md says what goes in). The front page has the games. Each game has its
+own page, GAME/, with its mods, and GAME/catalog.json, which the program's own page with mods reads:
 {"format": 1, "mods": [{"id", "name", "author", "kind", "version", "date", "about", "url", "size", "sha256", "thumb", "page"}]}
-The three addresses in it are relative to the catalog's own. thumb is a .png of 256 x 144 with 8 bits a channel and opacity: the program
+The three addresses in it are relative to the catalog's own. thumb is a .png of 640 x 360 with 8 bits a channel and opacity: the program
 reads no others."""
 import hashlib
 import html
@@ -21,19 +21,28 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = 'https://github.com/gminustwo/mods'
-GAMES = {'replumbed': {'name': 'Replumbed', 'about': 'the PC port of New Super Mario Bros. for the Nintendo DS',
-                       'url': 'https://github.com/gminustwo/replumbed'}}
-KINDS = {'character': ('Character', 'Characters'), 'level': ('Levels', 'Levels and games'), 'textures': ('Texture pack', 'Texture packs')}
 NEEDS = {'name': 40, 'author': 40, 'version': 12, 'date': 10, 'about': 70}       # the most letters of each
 LARGEST = 95 << 20                                      # bytes: GitHub takes no file of 100 MB or more
 MOST_INSIDE = 1 << 30                                   # bytes, unpacked
 WIDE = 1280, 720
-THUMB = 256, 144
+THUMB = 640, 360
 
-# What may be in a mod's .zip, by what a file starts with; what else is known there says why it can't be.
+# What a patch starts with.
 PATCHES = {'.xdelta': b'\xd6\xc3\xc4', '.vcdiff': b'\xd6\xc3\xc4', '.bps': b'BPS1', '.ups': b'UPS1', '.ips': b'PATCH', '.ppf': b'PPF',
            '.nmp': b'\x15NSMBe'}
-TAKES = {'character': {'.nsmbcharacter': b'NSMBMODL'}, 'level': PATCHES, 'textures': {'.nsmbhd': b'NSMBHD01'}}
+# The games. kinds: what one is called, what several are, and what may be in its .zip, by what such a file starts with. (check_zip says why
+# other files that it knows can't be: a new game may have more of those.)
+GAMES = {
+    'replumbed': {
+        'name': 'Replumbed', 'about': 'the PC port of New Super Mario Bros. for the Nintendo DS', 'url': 'https://github.com/gminustwo/replumbed',
+        'kinds': {'character': ('Character', 'Characters', {'.nsmbcharacter': b'NSMBMODL'}), 'level': ('Levels', 'Levels and games', PATCHES),
+                  'textures': ('Texture pack', 'Texture packs', {'.nsmbhd': b'NSMBHD01'})},
+        'line': 'Characters, levels and texture packs',
+        'how': 'In the game, open the menu and go to <b>Mods</b>: each one downloads, installs and comes off again with one button.',
+        'install': 'In Replumbed 0.0.8 or newer: open the menu in the game, go to <b>Mods</b> and press <b>Download</b>. Or download it here and drop '
+                   'the .zip on Replumbed\'s start screen.',
+        'remove': 'Press the cross on its card on the same page. Your saves stay.',
+        'legal': 'Replumbed needs your own copy of New Super Mario Bros. Not affiliated with Nintendo.'}}
 WORDS = '.txt', '.md'                                   # may come with any of them
 LOGO = bytes.fromhex('24ffae51699aa221')                # every DS game has it at 0xC0
 
@@ -42,7 +51,7 @@ class Wrong(Exception):
     pass
 
 
-def check_zip(data, kind):
+def check_zip(data, game, kind):
     try:
         z = zipfile.ZipFile(io.BytesIO(data))
         entries = [e for e in z.infolist() if not e.is_dir()]
@@ -52,7 +61,7 @@ def check_zip(data, kind):
             raise Wrong('its .zip is damaged')
     except (zipfile.BadZipFile, RuntimeError, NotImplementedError, struct.error) as e:
         raise Wrong(f'its .zip can\'t be read: {e}') from None
-    good = 0
+    good, takes = 0, GAMES[game]['kinds'][kind][2]
     for e in entries:
         ending = os.path.splitext(e.filename)[1].lower()
         with z.open(e) as f:
@@ -66,8 +75,8 @@ def check_zip(data, kind):
         if ending in WORDS:
             if b'\0' in start:
                 raise Wrong(f'{e.filename} is not text')
-        elif ending in TAKES[kind]:
-            if not start.startswith(TAKES[kind][ending]):
+        elif ending in takes:
+            if not start.startswith(takes[ending]):
                 raise Wrong(f'{e.filename} is not what its name says, or a pack that is made from a game\'s own files')
             good += 1
         else:
@@ -91,8 +100,8 @@ def read(game, mod):
             raise Wrong(f'"{key}" has to be there, with at most {most} letters')
     if not re.fullmatch(r'\d{4}-\d\d-\d\d', m['date']):
         raise Wrong('"date" has to be like 2026-12-31')
-    if m.get('kind') not in KINDS:
-        raise Wrong(f'"kind" has to be one of {", ".join(KINDS)}')
+    if m.get('kind') not in GAMES[game]['kinds']:
+        raise Wrong(f'"kind" has to be one of {", ".join(GAMES[game]["kinds"])}')
     if not isinstance(m.get('description'), list) or not all(isinstance(p, str) for p in m['description']):
         raise Wrong('"description" has to be a list of paragraphs')
     if not isinstance(m.get('ai', ''), str) or not isinstance(m.get('credits', ''), str):
@@ -109,7 +118,7 @@ def read(game, mod):
         m['data'] = f.read(LARGEST + 1)
     if len(m['data']) > LARGEST:
         raise Wrong(f'its .zip is larger than {LARGEST >> 20} MB')
-    check_zip(m['data'], m['kind'])
+    check_zip(m['data'], game, m['kind'])
     m['images'] = []
     for name in pictures:
         try:
@@ -136,8 +145,12 @@ def megabytes(n):
 
 # ---------------------------------------------------------------- the pages
 
-def page(title, about, up, body, script=False):
-    e = html.escape
+def page(title, about, up, body, game=None, script=False):
+    """up: the way to the front page. game: whose page it is (None: the front page)."""
+    e, g = html.escape, GAMES.get(game)
+    icon = f'{up}{game}/icon.svg' if g else 'icon.svg'
+    links = f'<a href="{up}">All games</a><a href="{REPO}/issues/new?template=submit-mod.yml">Submit a mod</a><a href="{g["url"]}">Get {e(g["name"])}</a>' \
+        if g else f'<a href="{REPO}/issues/new?template=submit-mod.yml">Submit a mod</a>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -146,20 +159,20 @@ def page(title, about, up, body, script=False):
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>{e(title)}</title>
 <meta name="description" content="{e(about)}">
-<link rel="icon" href="{up}icon.svg" type="image/svg+xml">
+<link rel="icon" href="{icon}" type="image/svg+xml">
 <link rel="stylesheet" href="{up}style.css">
 </head>
 <body>
 <header class="bar">
-<a class="brand" href="{up or './'}"><img src="{up}icon.svg" alt="" width="30" height="30">Replumbed <span>Mods</span></a>
-<nav><a href="{REPO}/issues/new?template=submit-mod.yml">Submit a mod</a><a href="{GAMES['replumbed']['url']}">Get Replumbed</a></nav>
+<a class="brand" href="{f'{up}{game}/' if g else './'}"><img src="{icon}" alt="" width="30" height="30">{e(g['name']) if g else 'gminustwo'} <span>Mods</span></a>
+<nav>{links}</nav>
 </header>
 <main>
 {body}
 </main>
 <footer>
-<p>Mods belong to the people who made them. This site has no games and none of their files: Replumbed needs your own copy of New Super Mario Bros. Not affiliated with Nintendo.</p>
-<p><a href="{REPO}/issues/new?template=problem.yml">Report a mod</a><a href="{REPO}">Source</a><a href="{up}replumbed/catalog.json">Catalog</a></p>
+<p>Mods belong to the people who made them. This site has no games and none of their files{f': {e(g["legal"])}' if g else '. Not affiliated with the companies that made them.'}</p>
+<p><a href="{REPO}/issues/new?template=problem.yml">Report a mod</a><a href="{REPO}">Source</a>{f'<a href="{up}{game}/catalog.json">Catalog</a>' if g else ''}</p>
 </footer>
 {f'<script src="{up}site.js"></script>' if script else ''}
 </body>
@@ -168,37 +181,55 @@ def page(title, about, up, body, script=False):
 
 
 def front(mods):
-    e = html.escape
-    kinds = [k for k in KINDS if any(m['kind'] == k for m in mods)]
-    chips = ''.join(f'<button type="button" data-kind="{k}" aria-pressed="false">{KINDS[k][1]}</button>' for k in kinds)
+    """The games, each with the picture of its newest mod."""
+    e, cards = html.escape, []
+    for game, g in GAMES.items():
+        own = [m for m in mods if m['game'] == game]
+        picture = f'<img src="{game}/{own[0]["id"]}/1.jpg" alt="" width="{WIDE[0]}" height="{WIDE[1]}">' if own else ''
+        cards.append(f'''<li><a href="{game}/">{picture}
+<div><h2>{e(g['name'])}</h2><p>{e(g['about'][0].upper() + g['about'][1:])}</p><p class="small">{len(own)} mod{'s' if len(own) != 1 else ''}</p></div>
+</a></li>''')
+    return page('gminustwo Mods', 'Mods for the gminustwo ports', '', f'''<section class="intro">
+<h1>Mods</h1>
+<p>For the gminustwo ports. Pick a game to see its mods.</p>
+</section>
+<ul class="cards">
+{chr(10).join(cards)}
+</ul>''')
+
+
+def game_page(game, mods):
+    e, g, kinds = html.escape, GAMES[game], GAMES[game]['kinds']
+    used = [k for k in kinds if any(m['kind'] == k for m in mods)]
+    chips = ''.join(f'<button type="button" data-kind="{k}" aria-pressed="false">{kinds[k][1]}</button>' for k in used)
     filters = f'''<div class="filters" hidden>
 <input type="search" placeholder="Search" aria-label="Search mods">
 <div class="chips"><button type="button" data-kind="" aria-pressed="true">All</button>{chips}</div>
 </div>''' if len(mods) > 1 else ''
     cards = '\n'.join(f'''<li data-kind="{m['kind']}" data-words="{e((m['name'] + ' ' + m['author'] + ' ' + m['about']).lower())}">
-<a href="{m['game']}/{m['id']}/">
-<img src="{m['game']}/{m['id']}/1.jpg" alt="" width="{WIDE[0]}" height="{WIDE[1]}" loading="lazy">
-<div><p class="kind">{KINDS[m['kind']][0]}</p><h2>{e(m['name'])}</h2><p>{e(m['about'])}</p><p class="small">{e(m['author'])} &middot; {megabytes(len(m['data']))}</p></div>
+<a href="{m['id']}/">
+<img src="{m['id']}/1.jpg" alt="" width="{WIDE[0]}" height="{WIDE[1]}" loading="lazy">
+<div><p class="kind">{kinds[m['kind']][0]}</p><h2>{e(m['name'])}</h2><p>{e(m['about'])}</p><p class="small">{e(m['author'])} &middot; {megabytes(len(m['data']))}</p></div>
 </a></li>''' for m in mods)
-    return page('Replumbed Mods', 'Characters, levels and texture packs for Replumbed, the PC port of New Super Mario Bros.', '', f'''<section class="intro">
-<h1>Mods for Replumbed</h1>
-<p>Characters, levels and texture packs. In the game, open <b>Mods</b>, then <b>Get mods</b>: each one downloads, installs and comes off again with one button.</p>
+    return page(f'{g["name"]} Mods', f'{g["line"]} for {g["name"]}, {g["about"]}', '../', f'''<section class="intro">
+<h1>Mods for {e(g['name'])}</h1>
+<p>{e(g['line'])}. {g['how']}</p>
 </section>
 {filters}
 <ul class="cards">
 {cards}
 </ul>
-<p class="none" hidden>No mod matches.</p>''', script=len(mods) > 1)
+<p class="none" hidden>No mod matches.</p>''', game, script=len(mods) > 1)
 
 
 def own_page(m):
-    e, one, name = html.escape, KINDS[m['kind']][0], html.escape(m['name'])
-    where = {'character': 'Characters', 'level': 'Levels and games', 'textures': 'Texture packs'}[m['kind']]
+    g = GAMES[m['game']]
+    e, one, name = html.escape, g['kinds'][m['kind']][0], html.escape(m['name'])
     pictures = ''.join(f'<img src="{i}.jpg" alt="{name}, picture {i}" width="{WIDE[0]}" height="{WIDE[1]}">' for i in range(1, len(m['images']) + 1))
     text = ''.join(f'<p>{e(p)}</p>' for p in m['description'])
     more = ''.join(f'<div><dt>{k}</dt><dd>{e(v)}</dd></div>' for k, v in
                    [('Version', m['version']), ('Updated', m['date']), ('Size', megabytes(len(m['data']))), ('Credits', m.get('credits', '')), ('Use of AI', m.get('ai', ''))] if v)
-    return page(f'{m["name"]} - Replumbed Mods', m['about'], '../../', f'''<p class="up"><a href="../../">All mods</a></p>
+    return page(f'{m["name"]} - {g["name"]} Mods', m['about'], '../../', f'''<p class="up"><a href="../">All mods for {e(g['name'])}</a></p>
 <article>
 <div class="pictures">{pictures}</div>
 <div class="side">
@@ -208,12 +239,12 @@ def own_page(m):
 {text}
 <a class="get" href="{e(m['file'].replace(' ', '%20'))}" download>Download</a>
 <h2>Install</h2>
-<p>In Replumbed 0.0.8 or newer: <b>Mods</b>, <b>Get mods</b>, <b>Download</b>. Or download it here and drop the .zip on Replumbed's start screen.</p>
+<p>{g['install']}</p>
 <h2>Uninstall</h2>
-<p>Press <b>Remove</b> on the same page, or the cross beside it on the <b>Mods</b> page under {where}. Your saves stay.</p>
+<p>{g['remove']}</p>
 <dl>{more}<div><dt>SHA-256</dt><dd class="sum">{m['sha256']}</dd></div></dl>
 </div>
-</article>''')
+</article>''', m['game'])
 
 
 def main():
@@ -254,6 +285,9 @@ def main():
         listed = [{**{k: m[k] for k in ('id', 'name', 'author', 'kind', 'version', 'date', 'about')}, 'url': f'{m["id"]}/{m["file"].replace(" ", "%20")}',
                    'size': len(m['data']), 'sha256': m['sha256'], 'thumb': f'{m["id"]}/thumb.png', 'page': f'{m["id"]}/'} for m in mods if m['game'] == game]
         os.makedirs(os.path.join(out, game), exist_ok=True)
+        shutil.copy(os.path.join(HERE, game, 'icon.svg'), os.path.join(out, game))
+        with open(os.path.join(out, game, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(game_page(game, [m for m in mods if m['game'] == game]))
         with open(os.path.join(out, game, 'catalog.json'), 'w', encoding='utf-8', newline='\n') as f:
             json.dump({'format': 1, 'mods': listed}, f, ensure_ascii=False, indent=1)
     print(f'{len(mods)} mod{"s" if len(mods) != 1 else ""} in {out}')

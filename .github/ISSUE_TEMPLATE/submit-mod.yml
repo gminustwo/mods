@@ -1,11 +1,19 @@
 name: Submit a mod
-description: A character, levels or a texture pack that you made for Replumbed
+description: A character, levels or a texture pack that you made for one of the games
 title: "Mod: "
 labels: [mod]
 body:
   - type: markdown
     attributes:
       value: Every mod is looked at before it goes on the site. You can also open a pull request; the README says what goes in it.
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options: [Replumbed]
+      default: 0
+    validations:
+      required: true
   - type: input
     id: name
     attributes:
@@ -23,7 +31,7 @@ body:
     id: kind
     attributes:
       label: Kind
-      options: [Character, Levels or a whole game (a patch), Texture pack]
+      options: [Character, Levels or a whole game (a patch), Texture pack, Something else (say what below)]
     validations:
       required: true
   - type: textarea
@@ -59,5 +67,5 @@ body:
           required: true
         - label: It has no ROM, save file, or models, textures, music or sounds taken from a game.
           required: true
-        - label: It may be downloaded for free from this site and from inside Replumbed.
+        - label: It may be downloaded for free from this site and from inside the game.
           required: true

@@ -1,29 +1,36 @@
-# Replumbed Mods
+# Mods
 
 [![Discord](https://img.shields.io/discord/1576040809227227343?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/Rhee3R4sZH)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/rengar)
 
-Characters, levels and texture packs for [Replumbed](https://github.com/gminustwo/replumbed), the PC port of New Super Mario Bros. for the
-Nintendo DS: **[gminustwo.github.io/mods](https://gminustwo.github.io/mods/)**
+Mods for the gminustwo ports: **[gminustwo.github.io/mods](https://gminustwo.github.io/mods/)**
 
-In Replumbed 0.0.8 or newer they are on the start screen's "Mods" page, under "Get mods": "Download" installs one, "Remove" takes it off
-again. A download from the site can also be dropped on the start screen.
+| Game | Its mods | In the game |
+|---|---|---|
+| [Replumbed](https://github.com/gminustwo/replumbed), the PC port of New Super Mario Bros. for the Nintendo DS | [characters, levels, texture packs](https://gminustwo.github.io/mods/replumbed/) | 0.0.8 or newer: "Mods" in the menu |
+
+A mod is downloaded, installed and removed inside the game. A download from the site can also be dropped on the game's start screen.
 
 ## Adding a mod
 
 [Submit it with the form](https://github.com/gminustwo/mods/issues/new?template=submit-mod.yml), or open a pull request with a folder
-`replumbed/NAME/`:
+`GAME/NAME/` (`replumbed/my-mod/`):
 
-- `mod.json`: see [Bolt's](replumbed/bolt/mod.json). `kind` is `character`, `level` or `textures`; `about` is the line in the list, at most 70
-  letters; `credits` and `ai` (what was made with AI) can be left out.
-- The mod as a `.zip` of at most 95 MB: a finished `.nsmbcharacter`, patches (`.xdelta`, `.bps`, `.ups`, `.ips`, `.ppf`, `.nmp`), or a texture
-  pack's `.nsmbhd`. A `.txt` or `.md` may be beside them.
+- `mod.json`: see [Bolt's](replumbed/bolt/mod.json). `about` is the line in the list, at most 70 letters; `credits` and `ai` (what was made with
+  AI) can be left out.
+- The mod as a `.zip` of at most 95 MB. For Replumbed, by `kind`: `character` is a finished `.nsmbcharacter`, `level` one or more patches
+  (`.xdelta`, `.bps`, `.ups`, `.ips`, `.ppf`, `.nmp`), `textures` a `.nsmbhd`. A `.txt` or `.md` may be beside them.
 - 1 to 6 pictures of the mod itself, 1280 x 720 or larger. The first one is in the list.
 
-For an update, replace the `.zip` and change `version` and `date`: Replumbed then offers it to those who have the mod.
+For an update, replace the `.zip` and change `version` and `date`: the game then offers it to those who have the mod.
 
 `python build.py` (needs Pillow) checks everything and makes the site in `_site`; the same runs for every pull request. What gets merged into
 `main` is on the site a minute later.
+
+## Adding a game
+
+A game is an entry in `GAMES` in `build.py` (its name, its kinds of mods and what their files start with), a folder with its `icon.svg` and its mods, and a line in the
+issue forms and in the table above. Its page is `gminustwo.github.io/mods/GAME/`, and the game reads `gminustwo.github.io/mods/GAME/catalog.json`.
 
 ## Rules
 
@@ -36,8 +43,8 @@ For an update, replace the `.zip` and change `version` and `date`: Replumbed the
 
 [Report a mod](https://github.com/gminustwo/mods/issues/new?template=problem.yml) that doesn't work or has something in it that isn't its
 author's. If it doesn't work, add the log from the session where it happened: each start writes a new file in `user/logs` next to the program (on
-Android and macOS, in the app's data folder), so take the one with the right time in its name. Bugs in Replumbed itself go to
-[its own issues](https://github.com/gminustwo/replumbed/issues).
+Android and macOS, in the app's data folder), so take the one with the right time in its name. Bugs in a game itself go to
+its own issues: [Replumbed](https://github.com/gminustwo/replumbed/issues).
 
 ## License
 
