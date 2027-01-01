@@ -10,7 +10,7 @@ body:
     id: game
     attributes:
       label: Game
-      options: [Replumbed, Reprimed, Red Two]
+      options: [Replumbed, Reprimed, Red Two, Twin Snakes Decomp]
       default: 0
     validations:
       required: true
@@ -38,7 +38,7 @@ body:
     id: about
     attributes:
       label: Description
-      description: One short line for the list (at most 70 letters), then as much as you like. For levels, say which release of the game the patch is for; for codes, which discs.
+      description: One short line for the list (at most 70 letters), then as much as you like. For levels, say which release of the game the patch is for; for codes, which discs; for a character, whose model it is.
     validations:
       required: true
   - type: textarea

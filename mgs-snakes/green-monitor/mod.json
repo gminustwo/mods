@@ -1,0 +1,16 @@
+{
+  "name": "Green Monitor",
+  "author": "rengar",
+  "kind": "look",
+  "version": "1.0",
+  "date": "2027-01-01",
+  "about": "One color, as if you watched it on a security monitor",
+  "description": [
+    "Everything in the green of an old computer screen, with its lines and a little noise, as if somebody were watching Snake from a guard room."
+  ],
+  "file": "green-monitor.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}

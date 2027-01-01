@@ -10,6 +10,7 @@ Mods for the gminustwo ports: **[gminustwo.github.io/mods](https://gminustwo.git
 | [Replumbed](https://github.com/gminustwo/replumbed), the PC port of New Super Mario Bros. for the Nintendo DS | [characters, levels, texture packs](https://gminustwo.github.io/mods/replumbed/) | 0.0.8 or newer: "Mods" in the menu |
 | [Reprimed](https://github.com/gminustwo/reprimed), the PC port of Metroid Prime Remastered for the Nintendo Switch | [controls, ways to play, looks](https://gminustwo.github.io/mods/reprimed/) | 1.0.0 or newer: "Mods" in the menu |
 | [Red Two](https://github.com/gminustwo/red_two), the PC port of Star Wars: Rogue Squadron II - Rogue Leader for the GameCube | [looks, ways to play, texture packs](https://gminustwo.github.io/mods/red_two/) | 1.7.1 or newer: "Mods" in the menu |
+| [Twin Snakes Decomp](https://github.com/gminustwo/mgs-snakes), the PC port of Metal Gear Solid: The Twin Snakes for the GameCube | [characters, looks, ways to play, controls, texture packs](https://gminustwo.github.io/mods/mgs-snakes/) | 2.0.1 or newer: "Mods" in the menu |
 
 A mod is downloaded, installed and removed inside the game. For Replumbed, a download from the site can also be dropped on its start screen.
 
@@ -27,7 +28,10 @@ A mod is downloaded, installed and removed inside the game. For Replumbed, a dow
   [Feature Requests](https://github.com/gminustwo/reprimed/discussions/categories/feature-requests). For Red Two, `look`, `gameplay` and
   `textures` are a `mod.ini` like [Heavy Lasers'](red_two/heavy-lasers) with either or both of these: `codes.ini`, with Gecko codes, Action
   Replay codes or patches as in Dolphin for the USA disc (`codes_GSWP64.ini` and so on for the others), and a folder `textures` with
-  replacement textures under Dolphin's names. A `.txt` or `.md` may be beside them.
+  replacement textures under Dolphin's names. Twin Snakes Decomp's `look`, `gameplay`, `controls` and `textures` are the same (`codes.ini` for
+  the USA discs, `codes_GGSPA4.ini` and `codes_GGSJA4.ini` for Europe and Japan), and its `mod.ini` can also hold a look for the whole picture, in
+  a few numbers: see [Noir's](mgs-snakes/noir). Its `character` is a model with a skeleton (`.glb` or `.vrm`) and a `mod.ini`:
+  [Making a character](mgs-snakes/MAKING-A-CHARACTER.md) says how. A `.txt` or `.md` may be beside them.
 - 1 to 6 pictures of the mod itself, 1280 x 720 or larger. The first one is in the list.
 
 For an update, replace the `.zip` and change `version` and `date`: the game then offers it to those who have the mod.
@@ -53,7 +57,7 @@ issue forms and in the table above. Its page is `gminustwo.github.io/mods/GAME/`
 author's. If it doesn't work, add the log from the session where it happened: each start writes a new file in `user/logs` next to the program (on
 Android and macOS, in the app's data folder), so take the one with the right time in its name. Bugs in a game itself go to
 its own issues: [Replumbed](https://github.com/gminustwo/replumbed/issues), [Reprimed](https://github.com/gminustwo/reprimed/issues),
-[Red Two](https://github.com/gminustwo/red_two/issues).
+[Red Two](https://github.com/gminustwo/red_two/issues), [Twin Snakes Decomp](https://github.com/gminustwo/mgs-snakes/issues).
 
 ## License
 
