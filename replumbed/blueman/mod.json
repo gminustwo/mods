@@ -6,5 +6,6 @@
   "date": "2026-12-31",
   "about": "Play as blue man",
   "description": ["A blue man."],
-  "file": "blueman.zip"
+  "file": "blueman.zip",
+  "pictures": ["1.png"]
 }
