@@ -10,7 +10,7 @@ body:
     id: game
     attributes:
       label: Game
-      options: [Replumbed, Reprimed]
+      options: [Replumbed, Reprimed, Red Two]
       default: 0
     validations:
       required: true
@@ -38,7 +38,7 @@ body:
     id: about
     attributes:
       label: Description
-      description: One short line for the list (at most 70 letters), then as much as you like. For levels, say which release of the game the patch is for.
+      description: One short line for the list (at most 70 letters), then as much as you like. For levels, say which release of the game the patch is for; for codes, which discs.
     validations:
       required: true
   - type: textarea

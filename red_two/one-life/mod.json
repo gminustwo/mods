@@ -1,0 +1,17 @@
+{
+  "name": "One Life",
+  "author": "rengar",
+  "kind": "gameplay",
+  "version": "1.0",
+  "date": "2027-01-01",
+  "about": "Every mission with a single craft: no second chance",
+  "description": [
+    "You start each mission with one life instead of three. Lose your craft once and the mission is over.",
+    "Made for playing alone: it was not tried in online co-op."
+  ],
+  "file": "one-life.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}

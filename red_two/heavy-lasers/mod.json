@@ -1,0 +1,17 @@
+{
+  "name": "Heavy Lasers",
+  "author": "rengar",
+  "kind": "gameplay",
+  "version": "1.0",
+  "date": "2027-01-01",
+  "about": "Your lasers do twice the damage, in every craft",
+  "description": [
+    "Each laser shot of yours does twice the damage, single and linked ones alike, with and without the better lasers that you can unlock. Torpedoes, bombs and your wingmen's shots stay as they are.",
+    "Made for playing alone: it was not tried in online co-op."
+  ],
+  "file": "heavy-lasers.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}
