@@ -10,7 +10,7 @@ body:
     id: game
     attributes:
       label: Game
-      options: [Replumbed, PrimeRecomp]
+      options: [Replumbed, Reprimed]
       default: 0
     validations:
       required: true
