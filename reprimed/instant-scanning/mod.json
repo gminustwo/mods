@@ -1,0 +1,17 @@
+{
+  "name": "Instant Scanning",
+  "author": "rengar",
+  "kind": "gameplay",
+  "version": "1.0",
+  "date": "2027-01-01",
+  "about": "A scan is done as it starts, with its text and pictures at once",
+  "description": [
+    "Lock on with the Scan Visor and press scan: it's done right away. The text is there in full instead of being typed out, and the pictures at the sides are there with it.",
+    "The notice that something was added to your Log Book is skipped. It's added all the same."
+  ],
+  "file": "instant-scanning.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}
