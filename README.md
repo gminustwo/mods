@@ -8,6 +8,7 @@ Mods for the gminustwo ports: **[gminustwo.github.io/mods](https://gminustwo.git
 | Game | Its mods | In the game |
 |---|---|---|
 | [Replumbed](https://github.com/gminustwo/replumbed), the PC port of New Super Mario Bros. for the Nintendo DS | [characters, levels, texture packs](https://gminustwo.github.io/mods/replumbed/) | 0.0.8 or newer: "Mods" in the menu |
+| [PrimeRecomp](https://github.com/gminustwo/primerecomp), the PC port of Metroid Prime Remastered for the Nintendo Switch | [controls, ways to play, looks](https://gminustwo.github.io/mods/primerecomp/) | The version after 0.2.4 (not out yet): "Mods" in the menu |
 
 A mod is downloaded, installed and removed inside the game. A download from the site can also be dropped on the game's start screen.
 
@@ -19,7 +20,10 @@ A mod is downloaded, installed and removed inside the game. A download from the 
 - `mod.json`: see [Bolt's](replumbed/bolt/mod.json). `about` is the line in the list, at most 70 letters; `credits` and `ai` (what was made with
   AI) can be left out.
 - The mod as a `.zip` of at most 95 MB. For Replumbed, by `kind`: `character` is a finished `.nsmbcharacter`, `level` one or more patches
-  (`.xdelta`, `.bps`, `.ups`, `.ips`, `.ppf`, `.nmp`), `textures` a `.nsmbhd`. A `.txt` or `.md` may be beside them.
+  (`.xdelta`, `.bps`, `.ups`, `.ips`, `.ppf`, `.nmp`), `textures` a `.nsmbhd`. For PrimeRecomp, `controls`, `gameplay` and `look` are a
+  `mod.ini` like [Flick Stick's](primerecomp/flick-stick), which switches on something that the program can do: a mod there has no code of its
+  own. An idea for one that the program can't do yet goes to its
+  [Feature Requests](https://github.com/gminustwo/primerecomp/discussions/categories/feature-requests). A `.txt` or `.md` may be beside them.
 - 1 to 6 pictures of the mod itself, 1280 x 720 or larger. The first one is in the list.
 
 For an update, replace the `.zip` and change `version` and `date`: the game then offers it to those who have the mod.
@@ -44,7 +48,7 @@ issue forms and in the table above. Its page is `gminustwo.github.io/mods/GAME/`
 [Report a mod](https://github.com/gminustwo/mods/issues/new?template=problem.yml) that doesn't work or has something in it that isn't its
 author's. If it doesn't work, add the log from the session where it happened: each start writes a new file in `user/logs` next to the program (on
 Android and macOS, in the app's data folder), so take the one with the right time in its name. Bugs in a game itself go to
-its own issues: [Replumbed](https://github.com/gminustwo/replumbed/issues).
+its own issues: [Replumbed](https://github.com/gminustwo/replumbed/issues), [PrimeRecomp](https://github.com/gminustwo/primerecomp/issues).
 
 ## License
 

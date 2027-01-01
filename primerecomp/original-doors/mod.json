@@ -1,0 +1,17 @@
+{
+  "name": "Original Doors",
+  "author": "rengar",
+  "kind": "look",
+  "version": "1.0",
+  "date": "2026-12-31",
+  "about": "The GameCube game's doors, made from your own disc",
+  "description": [
+    "The blast doors as they were in Metroid Prime on the GameCube, in place of the remaster's.",
+    "Nothing of the game is in this download. The doors are made on your computer from your own copy of Metroid Prime (GameCube) or the Metroid Prime Trilogy (Wii), which is read once. Without one, they can't be made."
+  ],
+  "file": "original-doors.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Legacy Sticks",
+  "author": "rengar",
+  "kind": "controls",
+  "version": "1.0",
+  "date": "2026-12-31",
+  "about": "Walk and turn with the left stick, look up and strafe with the right",
+  "description": [
+    "The left stick walks forward and back and turns Samus. The right stick looks up and down and strafes, as in the Legacy layout of many shooters.",
+    "For the game's Dual Stick controls (pause, Options, Controls, Control Scheme). In the Morph Ball and while locked on, the left stick works as in the game."
+  ],
+  "file": "legacy-sticks.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}

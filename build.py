@@ -42,7 +42,18 @@ GAMES = {
         'install': 'In Replumbed 0.0.8 or newer: open the menu in the game, go to <b>Mods</b> and press <b>Download</b>. Or download it here and drop '
                    'the .zip on Replumbed\'s start screen.',
         'remove': 'Press the cross on its card on the same page. Your saves stay.',
-        'legal': 'Replumbed needs your own copy of New Super Mario Bros. Not affiliated with Nintendo.'}}
+        'legal': 'Replumbed needs your own copy of New Super Mario Bros. Not affiliated with Nintendo.'},
+    'primerecomp': {
+        'name': 'PrimeRecomp', 'about': 'the PC port of Metroid Prime Remastered for the Nintendo Switch', 'url': 'https://github.com/gminustwo/primerecomp',
+        'kinds': {'controls': ('Controls', 'Controls', {'.ini': b'[mod]'}), 'gameplay': ('Gameplay', 'Gameplay', {'.ini': b'[mod]'}),
+                  'look': ('Look', 'Looks', {'.ini': b'[mod]'})},
+        'line': 'Control schemes, other ways to play and other looks',
+        'how': 'In the game, open the menu and go to <b>Mods</b>: each one downloads, installs and comes off again there. They need the version '
+               'after 0.2.4, which isn\'t out yet.',
+        'install': 'In the version after 0.2.4: open the menu (F1, or Back and Start together), go to <b>Mods</b> and press <b>Download</b>. Or download it here '
+                   'and unpack the .zip into a folder with the mod\'s name in the game\'s <b>mods</b> folder (<b>NAME</b>).',
+        'remove': 'Select it on the same page and press X (Delete on a keyboard).',
+        'legal': 'PrimeRecomp needs your own copy of Metroid Prime Remastered. Not affiliated with Nintendo.'}}
 WORDS = '.txt', '.md'                                   # may come with any of them
 LOGO = bytes.fromhex('24ffae51699aa221')                # every DS game has it at 0xC0
 
@@ -239,7 +250,7 @@ def own_page(m):
 {text}
 <a class="get" href="{e(m['file'].replace(' ', '%20'))}" download>Download</a>
 <h2>Install</h2>
-<p>{g['install']}</p>
+<p>{g['install'].replace('NAME', m['id'])}</p>
 <h2>Uninstall</h2>
 <p>{g['remove']}</p>
 <dl>{more}<div><dt>SHA-256</dt><dd class="sum">{m['sha256']}</dd></div></dl>

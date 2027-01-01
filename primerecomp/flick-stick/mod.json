@@ -1,0 +1,17 @@
+{
+  "name": "Flick Stick",
+  "author": "rengar",
+  "kind": "controls",
+  "version": "1.0",
+  "date": "2026-12-31",
+  "about": "Point the right stick, and Samus turns to face that way",
+  "description": [
+    "Push the right stick all the way out and Samus turns to face that way at once: up is ahead, right a quarter turn right, down behind you. Keep it out and turn it around, and she turns with it. Let it back in to stop.",
+    "The right stick no longer looks up and down. Use the gyro for that (Gyro aiming on the Input tab, with the game's Hybrid or Pointer controls) or the mouse. In the Morph Ball and while locked on, the stick works as in the game."
+  ],
+  "file": "flick-stick.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}

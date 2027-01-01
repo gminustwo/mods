@@ -6,7 +6,7 @@ body:
     id: game
     attributes:
       label: Game
-      options: [Replumbed]
+      options: [Replumbed, PrimeRecomp]
       default: 0
     validations:
       required: true

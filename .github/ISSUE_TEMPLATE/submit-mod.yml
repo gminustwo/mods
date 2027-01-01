@@ -1,5 +1,5 @@
 name: Submit a mod
-description: A character, levels or a texture pack that you made for one of the games
+description: A mod that you made for one of the games
 title: "Mod: "
 labels: [mod]
 body:
@@ -10,7 +10,7 @@ body:
     id: game
     attributes:
       label: Game
-      options: [Replumbed]
+      options: [Replumbed, PrimeRecomp]
       default: 0
     validations:
       required: true
@@ -31,7 +31,7 @@ body:
     id: kind
     attributes:
       label: Kind
-      options: [Character, Levels or a whole game (a patch), Texture pack, Something else (say what below)]
+      options: [Character, Levels or a whole game (a patch), Texture pack, Controls, Gameplay, Look, Something else (say what below)]
     validations:
       required: true
   - type: textarea

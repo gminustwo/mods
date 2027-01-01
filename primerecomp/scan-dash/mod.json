@@ -1,0 +1,17 @@
+{
+  "name": "Scan Dash",
+  "author": "rengar",
+  "kind": "gameplay",
+  "version": "1.0",
+  "date": "2026-12-31",
+  "about": "Dash sideways off a scan target, as in the first GameCube version",
+  "description": [
+    "Lock on to something with the Scan Visor, hold left or right and jump: Samus dashes sideways. Let go of the lock-on during the dash to fly on.",
+    "The GameCube game's first version allowed this. Later versions and the remaster don't."
+  ],
+  "file": "scan-dash.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}
