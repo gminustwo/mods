@@ -209,7 +209,7 @@ def page(title, about, up, body, game=None, script=False):
 {body}
 </main>
 <footer>
-<p>Mods belong to the people who made them. This site has no games and none of their files{f': {e(g["legal"])}' if g else '. Not affiliated with the companies that made them.'}</p>
+<p>Mods belong to the people who made them. This site has no games{f': {e(g["legal"])}' if g else '. Not affiliated with the companies that made them.'}</p>
 <p><a href="{REPO}/issues/new?template=problem.yml">Report a mod</a><a href="{REPO}">Source</a>{f'<a href="{up}{game}/catalog.json">Catalog</a>' if g else ''}</p>
 </footer>
 {f'<script src="{up}site.js"></script>' if script else ''}

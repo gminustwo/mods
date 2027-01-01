@@ -45,7 +45,8 @@ issue forms and in the table above. Its page is `gminustwo.github.io/mods/GAME/`
 ## Rules
 
 - Only what you made yourself, or may share. Say whose work is in it.
-- No ROMs, no save files, and no models, textures, music or sounds taken from a game. The packs that Replumbed makes from your copies of the
+- Textures may be based on a game's own, as long as you made them: repainted or redrawn, not the game's files as they are.
+- No ROMs, no save files, and no models, music or sounds taken from a game. The packs that Replumbed makes from your copies of the
   newer games, and characters made from a game's disc, stay on your own PC.
 - Every mod is looked at before it goes up, and can be taken down.
 
