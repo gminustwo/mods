@@ -1,0 +1,17 @@
+{
+  "name": "OG Door Texture",
+  "author": "Hunter388",
+  "kind": "textures",
+  "version": "2.0",
+  "date": "2027-01-01",
+  "about": "The look of the GameCube game's doors, as a texture: no disc needed",
+  "description": [
+    "Gives the remaster's blast doors the look they had in Metroid Prime on the GameCube: dark metal, with a pale frame around a blue-gray panel on each leaf. The colored energy shields in front of them stay the remaster's.",
+    "One replacement texture, made by Hunter388. It needs no disc, unlike Original Doors. Only one of the two can be on."
+  ],
+  "file": "og-door-texture.zip",
+  "pictures": [
+    "1.jpg"
+  ],
+  "credits": "Texture and picture by Hunter388, who allows sharing them with credit."
+}

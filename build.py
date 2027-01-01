@@ -32,8 +32,11 @@ PATCHES = {'.xdelta': b'\xd6\xc3\xc4', '.vcdiff': b'\xd6\xc3\xc4', '.bps': b'BPS
            '.nmp': b'\x15NSMBe'}
 # What Red Two's mods are made of: Gecko / Action Replay codes and replacement textures with Dolphin's names, and a mod.ini about them.
 RED_TWO = {'.ini': (b'[mod]', b'[Gecko]', b'[ActionReplay]', b'[OnFrame]'), '.png': b'\x89PNG\r\n\x1a\n', '.dds': b'DDS '}
+# What Reprimed's are made of: a mod.ini, and textures named as its "Dump textures" names them.
+REPRIMED = {'.ini': b'[mod]', '.png': b'\x89PNG\r\n\x1a\n', '.dds': b'DDS '}
 # The games. kinds: what one is called, what several are, and what may be in its .zip, by what such a file starts with. (check_zip says why
 # other files that it knows can't be: a new game may have more of those.) needs: a file that has to be in every one.
+# textures: what the whole name of a texture in it has to be like.
 GAMES = {
     'replumbed': {
         'name': 'Replumbed', 'about': 'the PC port of New Super Mario Bros. for the Nintendo DS', 'url': 'https://github.com/gminustwo/replumbed',
@@ -48,13 +51,14 @@ GAMES = {
     'reprimed': {
         'name': 'Reprimed', 'about': 'the PC port of Metroid Prime Remastered for the Nintendo Switch', 'url': 'https://github.com/gminustwo/reprimed',
         'kinds': {'controls': ('Controls', 'Controls', {'.ini': b'[mod]'}), 'gameplay': ('Gameplay', 'Gameplay', {'.ini': b'[mod]'}),
-                  'look': ('Look', 'Looks', {'.ini': b'[mod]'})},
-        'line': 'Control schemes, other ways to play and other looks',
+                  'look': ('Look', 'Looks', REPRIMED), 'textures': ('Textures', 'Textures', REPRIMED)},
+        'needs': 'mod.ini', 'textures': r'textures/(.+/)?tex_\d+x\d+_[0-9a-f]{16}\.(png|dds)',
+        'line': 'Control schemes, other ways to play, other looks and textures',
         'how': 'In the game, open the menu and go to <b>Mods</b>: each one downloads, installs and comes off again there. They need '
-               'Reprimed 1.0.0 or newer.',
-        'install': 'In Reprimed 1.0.0 or newer: open the menu (F1, or Back and Start together), go to <b>Mods</b> and press <b>Download</b>. Or download it here '
+               'Reprimed 1.0.0 or newer; those with textures, 1.0.1 or newer.',
+        'install': 'In Reprimed 1.0.0 or newer (1.0.1 for a mod with textures): open the menu (F1, or Back and Start together), go to <b>Mods</b> and press <b>Download</b>. Or download it here '
                    'and unpack the .zip into a folder with the mod\'s name in the game\'s <b>mods</b> folder (<b>NAME</b>).',
-        'remove': 'Select it on the same page and press X (Delete on a keyboard).',
+        'remove': 'Select it on the same page and press X (Delete on a keyboard); twice for a mod with textures.',
         'legal': 'Reprimed needs your own copy of Metroid Prime Remastered. Not affiliated with Nintendo.'},
     'red_two': {
         'name': 'Red Two', 'about': 'the PC port of Star Wars: Rogue Squadron II - Rogue Leader for the GameCube',
@@ -86,7 +90,7 @@ def check_zip(data, game, kind):
             raise Wrong('its .zip is damaged')
     except (zipfile.BadZipFile, RuntimeError, NotImplementedError, struct.error) as e:
         raise Wrong(f'its .zip can\'t be read: {e}') from None
-    good, takes = 0, GAMES[game]['kinds'][kind][2]
+    good, textures, takes, like = 0, 0, GAMES[game]['kinds'][kind][2], GAMES[game].get('textures')
     for e in entries:
         ending = os.path.splitext(e.filename)[1].lower()
         with z.open(e) as f:
@@ -103,11 +107,17 @@ def check_zip(data, game, kind):
         elif ending in takes:
             if not start.startswith(takes[ending]):
                 raise Wrong(f'{e.filename} is not what its name says, or a pack that is made from a game\'s own files')
+            if like and ending in ('.png', '.dds'):
+                if not re.fullmatch(like, e.filename):
+                    raise Wrong(f'{e.filename}: a texture has to be in the folder "textures", with the name that the program gives it')
+                textures += 1
             good += 1
         else:
             raise Wrong(f'{e.filename} doesn\'t belong in a mod of the kind "{kind}"')
     if not good:
         raise Wrong('there is nothing for the game in its .zip')
+    if like and kind == 'textures' and not textures:
+        raise Wrong('there are no textures in its .zip')
     needs = GAMES[game].get('needs')
     if needs and needs not in [e.filename for e in entries]:
         raise Wrong(f'there is no {needs} in its .zip (not in a folder there)')

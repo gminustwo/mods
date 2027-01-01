@@ -8,7 +8,7 @@ Mods for the gminustwo ports: **[gminustwo.github.io/mods](https://gminustwo.git
 | Game | Its mods | In the game |
 |---|---|---|
 | [Replumbed](https://github.com/gminustwo/replumbed), the PC port of New Super Mario Bros. for the Nintendo DS | [characters, levels, texture packs](https://gminustwo.github.io/mods/replumbed/) | 0.0.8 or newer: "Mods" in the menu |
-| [Reprimed](https://github.com/gminustwo/reprimed), the PC port of Metroid Prime Remastered for the Nintendo Switch | [controls, ways to play, looks](https://gminustwo.github.io/mods/reprimed/) | 1.0.0 or newer: "Mods" in the menu |
+| [Reprimed](https://github.com/gminustwo/reprimed), the PC port of Metroid Prime Remastered for the Nintendo Switch | [controls, ways to play, looks, textures](https://gminustwo.github.io/mods/reprimed/) | 1.0.0 or newer: "Mods" in the menu |
 | [Red Two](https://github.com/gminustwo/red_two), the PC port of Star Wars: Rogue Squadron II - Rogue Leader for the GameCube | [looks, ways to play, texture packs](https://gminustwo.github.io/mods/red_two/) | 1.7.1 or newer: "Mods" in the menu |
 
 A mod is downloaded, installed and removed inside the game. For Replumbed, a download from the site can also be dropped on its start screen.
@@ -24,7 +24,9 @@ A mod is downloaded, installed and removed inside the game. For Replumbed, a dow
   (`.xdelta`, `.bps`, `.ups`, `.ips`, `.ppf`, `.nmp`), `textures` a `.nsmbhd`. For Reprimed, `controls`, `gameplay` and `look` are a
   `mod.ini` like [Flick Stick's](reprimed/flick-stick), which switches on something that the program can do: a mod there has no code of its
   own. An idea for one that the program can't do yet goes to its
-  [Feature Requests](https://github.com/gminustwo/reprimed/discussions/categories/feature-requests). For Red Two, `look`, `gameplay` and
+  [Feature Requests](https://github.com/gminustwo/reprimed/discussions/categories/feature-requests). `textures` (and `look`, if it has some) is
+  a `mod.ini` without `feature` like [OG Door Texture's](reprimed/og-door-texture) and a folder `textures` with replacement textures, `.png` or
+  `.dds`, under the names that "Dump textures" on the game's Mods page gives them. For Red Two, `look`, `gameplay` and
   `textures` are a `mod.ini` like [Heavy Lasers'](red_two/heavy-lasers) with either or both of these: `codes.ini`, with Gecko codes, Action
   Replay codes or patches as in Dolphin for the USA disc (`codes_GSWP64.ini` and so on for the others), and a folder `textures` with
   replacement textures under Dolphin's names. A `.txt` or `.md` may be beside them.
