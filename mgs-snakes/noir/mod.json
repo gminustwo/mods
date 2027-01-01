@@ -1,0 +1,16 @@
+{
+  "name": "Noir",
+  "author": "rengar",
+  "kind": "look",
+  "version": "1.0",
+  "date": "2027-01-01",
+  "about": "Black and white film, grain and all",
+  "description": [
+    "Shadow Moses as an old spy film: no color, harder shadows, film grain, and darkness closing in from the corners."
+  ],
+  "file": "noir.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Old Television",
+  "author": "rengar",
+  "kind": "look",
+  "version": "1.0",
+  "date": "2027-01-01",
+  "about": "Scanlines, a curved screen and darker corners",
+  "description": [
+    "The picture as on a television with a tube: dark lines between the lines of the picture, edges that bend a little, and corners that are not as bright as the middle.",
+    "The lines need some height to show in: at 720p and below they fade away. CRT gamma correction on the DISPLAY tab goes on top of it."
+  ],
+  "file": "old-tv.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}

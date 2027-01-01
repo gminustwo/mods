@@ -1,0 +1,17 @@
+{
+  "name": "Big Heads",
+  "author": "rengar",
+  "kind": "gameplay",
+  "version": "1.0",
+  "date": "2027-01-01",
+  "about": "Everyone's head is far too large",
+  "description": [
+    "Snake, the guards and everybody else get a head of nearly twice the size. Cutscenes keep their normal heads.",
+    "Only the looks change: aiming and hits stay as they were, so a shot has to be where the head used to be."
+  ],
+  "file": "big-heads.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}

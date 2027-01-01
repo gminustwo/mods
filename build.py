@@ -30,8 +30,10 @@ THUMB = 640, 360
 # What a patch starts with.
 PATCHES = {'.xdelta': b'\xd6\xc3\xc4', '.vcdiff': b'\xd6\xc3\xc4', '.bps': b'BPS1', '.ups': b'UPS1', '.ips': b'PATCH', '.ppf': b'PPF',
            '.nmp': b'\x15NSMBe'}
-# What Red Two's mods are made of: Gecko / Action Replay codes and replacement textures with Dolphin's names, and a mod.ini about them.
-RED_TWO = {'.ini': (b'[mod]', b'[Gecko]', b'[ActionReplay]', b'[OnFrame]'), '.png': b'\x89PNG\r\n\x1a\n', '.dds': b'DDS '}
+# What the GameCube ports' mods are made of: Gecko / Action Replay codes and replacement textures with Dolphin's names, and a mod.ini about them.
+GAMECUBE = {'.ini': (b'[mod]', b'[Gecko]', b'[ActionReplay]', b'[OnFrame]'), '.png': b'\x89PNG\r\n\x1a\n', '.dds': b'DDS '}
+# A character's model for the GameCube ports: a .glb file (a .vrm is one too), looked through by check_model.
+MODEL = {'.ini': (b'[mod]',), '.glb': b'glTF\2\0\0\0', '.vrm': b'glTF\2\0\0\0'}
 # The games. kinds: what one is called, what several are, and what may be in its .zip, by what such a file starts with. (check_zip says why
 # other files that it knows can't be: a new game may have more of those.) needs: a file that has to be in every one.
 GAMES = {
@@ -59,7 +61,7 @@ GAMES = {
     'red_two': {
         'name': 'Red Two', 'about': 'the PC port of Star Wars: Rogue Squadron II - Rogue Leader for the GameCube',
         'url': 'https://github.com/gminustwo/red_two',
-        'kinds': {'look': ('Look', 'Looks', RED_TWO), 'gameplay': ('Gameplay', 'Gameplay', RED_TWO), 'textures': ('Texture pack', 'Texture packs', RED_TWO)},
+        'kinds': {'look': ('Look', 'Looks', GAMECUBE), 'gameplay': ('Gameplay', 'Gameplay', GAMECUBE), 'textures': ('Texture pack', 'Texture packs', GAMECUBE)},
         'needs': 'mod.ini',
         'line': 'Other looks, other ways to play and texture packs',
         'how': 'In the game, open the menu and go to <b>Mods</b>: each one downloads, installs, goes on and off and comes off again there. They need '
@@ -67,13 +69,45 @@ GAMES = {
         'install': 'In Red Two 1.7.1 or newer: open the menu (F1, or Back and Start together), go to <b>Mods</b> and press <b>Download</b>. Or download it here '
                    'and unpack the .zip into a folder with the mod\'s name in the game\'s <b>mods</b> folder (<b>NAME</b>); it is there at the next start.',
         'remove': 'Select it on the same page and press X (Delete on a keyboard) twice. To leave it out for now, switch it off.',
-        'legal': 'Red Two needs your own copy of Rogue Leader. Not affiliated with Lucasfilm, Disney, Factor 5 or Nintendo.'}}
+        'legal': 'Red Two needs your own copy of Rogue Leader. Not affiliated with Lucasfilm, Disney, Factor 5 or Nintendo.'},
+    'mgs-snakes': {
+        'name': 'Twin Snakes Decomp', 'about': 'the PC port of Metal Gear Solid: The Twin Snakes for the GameCube',
+        'url': 'https://github.com/gminustwo/mgs-snakes',
+        'kinds': {'character': ('Character', 'Characters', MODEL), 'look': ('Look', 'Looks', GAMECUBE), 'gameplay': ('Gameplay', 'Gameplay', GAMECUBE),
+                  'controls': ('Controls', 'Controls', GAMECUBE), 'textures': ('Texture pack', 'Texture packs', GAMECUBE)},
+        'needs': 'mod.ini',
+        'line': 'Characters, looks, other ways to play, controls and texture packs',
+        'how': 'In the game, open the menu and go to <b>Mods</b>: each one downloads, installs, goes on and off and comes off again there. They need '
+               'Twin Snakes Decomp 2.0.1 or newer. Any model with a skeleton can be a character: '
+               '<a href="https://github.com/gminustwo/mods/blob/main/mgs-snakes/MAKING-A-CHARACTER.md">how to make one</a>.',
+        'install': 'In Twin Snakes Decomp 2.0.1 or newer: open the menu (F1, or Back and Start together), go to <b>Mods</b> and press <b>Get</b>. Or download '
+                   'it here and unpack the .zip into a folder with the mod\'s name in the game\'s <b>mods</b> folder (<b>NAME</b>).',
+        'remove': 'Select it on the same page and press X (Delete on a keyboard) twice. To leave it out for now, switch it off.',
+        'legal': 'Twin Snakes Decomp needs your own copy of The Twin Snakes. Not affiliated with Konami or Nintendo.'}}
 WORDS = '.txt', '.md'                                   # may come with any of them
 LOGO = bytes.fromhex('24ffae51699aa221')                # every DS game has it at 0xC0
 
 
 class Wrong(Exception):
     pass
+
+
+def check_model(name, data):
+    """A .glb or .vrm that the program can read: everything inside the one file, a body with a skeleton"""
+    try:
+        long, kind = struct.unpack_from('<II', data, 12)
+        m = json.loads(data[20:20 + long].decode('utf-8'))
+        if kind != 0x4E4F534A or not isinstance(m, dict):
+            raise ValueError
+    except (struct.error, ValueError):
+        raise Wrong(f'{name} is damaged') from None
+    if not m.get('skins') or not any('skin' in n for n in m.get('nodes', [])):
+        raise Wrong(f'{name} has no skeleton, so nothing in it could move')
+    if any('uri' in x for x in m.get('buffers', []) + m.get('images', [])):
+        raise Wrong(f'{name} needs other files: export it as one .glb with everything in it')
+    for packed in ('KHR_draco_mesh_compression', 'EXT_meshopt_compression', 'KHR_texture_basisu', 'EXT_texture_webp'):
+        if packed in m.get('extensionsRequired', []):
+            raise Wrong(f'{name} is compressed in a way that the program can\'t read ({packed}): export it without')
 
 
 def check_zip(data, game, kind):
@@ -91,6 +125,8 @@ def check_zip(data, game, kind):
         ending = os.path.splitext(e.filename)[1].lower()
         with z.open(e) as f:
             start = f.read(0x1200)
+            if ending in ('.glb', '.vrm') and ending in takes and start.startswith(takes[ending]):
+                check_model(e.filename, start + f.read())
         if e.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
             raise Wrong(f'{e.filename} is packed in a way that the program can\'t unpack')
         if ending == '.nds' or start[0xC0:0xC8] == LOGO:

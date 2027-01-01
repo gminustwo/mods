@@ -1,0 +1,17 @@
+{
+  "name": "Test Dummy",
+  "author": "rengar",
+  "kind": "character",
+  "version": "1.0",
+  "date": "2027-01-01",
+  "about": "A crash test dummy takes Snake's place",
+  "description": [
+    "Play as the one who is used to it: yellow vinyl, black rubber joints, and targets where it hurts.",
+    "It moves and fights as Snake does. Cutscenes keep Snake."
+  ],
+  "file": "test-dummy.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}

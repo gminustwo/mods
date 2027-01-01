@@ -6,7 +6,7 @@ body:
     id: game
     attributes:
       label: Game
-      options: [Replumbed, Reprimed, Red Two]
+      options: [Replumbed, Reprimed, Red Two, Twin Snakes Decomp]
       default: 0
     validations:
       required: true

@@ -1,0 +1,17 @@
+{
+  "name": "Southpaw",
+  "author": "rengar",
+  "kind": "controls",
+  "version": "1.0",
+  "date": "2027-01-01",
+  "about": "The two sticks change places",
+  "description": [
+    "In play the right stick walks and the left one is the camera stick. Menus, the codec and the pause screen stay on the left stick.",
+    "The buttons stay where they are: move those on the CONTROLS tab."
+  ],
+  "file": "southpaw.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}

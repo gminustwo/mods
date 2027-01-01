@@ -1,0 +1,17 @@
+{
+  "name": "1998",
+  "author": "rengar",
+  "kind": "look",
+  "version": "1.0",
+  "date": "2027-01-01",
+  "about": "Big pixels and few colors, like the consoles of 1998",
+  "description": [
+    "The whole picture in 240 lines and 15-bit color, with the dot pattern that the consoles of the time mixed their colors with. The menu of Twin Snakes Decomp stays sharp.",
+    "It goes well with Aspect ratio 4:3 on the DISPLAY tab."
+  ],
+  "file": "1998.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}
