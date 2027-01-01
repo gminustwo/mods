@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The game's page here: a dart of a ship in a crosshair, over a red disc. Drawn for it by hand; nothing of the game's own art. -->
+  <rect width="1024" height="1024" rx="200" fill="#070b18"/>
+  <circle cx="512" cy="512" r="330" fill="#c8281e"/>
+  <g fill="none" stroke="#ffc85c" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 300 V150 H300 M724 150 H874 V300 M874 724 V874 H724 M300 874 H150 V724"/>
+  </g>
+  <path d="M512 352 L566 450 L814 520 L830 394 L866 560 L640 620 L570 594 L512 660 L454 594 L384 620 L158 560 L194 394 L210 520 L458 450 Z" fill="#f4f7ff" stroke="#070b18" stroke-width="20" stroke-linejoin="round"/>
+</svg>

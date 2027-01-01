@@ -30,8 +30,10 @@ THUMB = 640, 360
 # What a patch starts with.
 PATCHES = {'.xdelta': b'\xd6\xc3\xc4', '.vcdiff': b'\xd6\xc3\xc4', '.bps': b'BPS1', '.ups': b'UPS1', '.ips': b'PATCH', '.ppf': b'PPF',
            '.nmp': b'\x15NSMBe'}
+# What Red Two's mods are made of: Gecko / Action Replay codes and replacement textures with Dolphin's names, and a mod.ini about them.
+RED_TWO = {'.ini': (b'[mod]', b'[Gecko]', b'[ActionReplay]', b'[OnFrame]'), '.png': b'\x89PNG\r\n\x1a\n', '.dds': b'DDS '}
 # The games. kinds: what one is called, what several are, and what may be in its .zip, by what such a file starts with. (check_zip says why
-# other files that it knows can't be: a new game may have more of those.)
+# other files that it knows can't be: a new game may have more of those.) needs: a file that has to be in every one.
 GAMES = {
     'replumbed': {
         'name': 'Replumbed', 'about': 'the PC port of New Super Mario Bros. for the Nintendo DS', 'url': 'https://github.com/gminustwo/replumbed',
@@ -53,7 +55,19 @@ GAMES = {
         'install': 'In Reprimed 1.0.0 or newer: open the menu (F1, or Back and Start together), go to <b>Mods</b> and press <b>Download</b>. Or download it here '
                    'and unpack the .zip into a folder with the mod\'s name in the game\'s <b>mods</b> folder (<b>NAME</b>).',
         'remove': 'Select it on the same page and press X (Delete on a keyboard).',
-        'legal': 'Reprimed needs your own copy of Metroid Prime Remastered. Not affiliated with Nintendo.'}}
+        'legal': 'Reprimed needs your own copy of Metroid Prime Remastered. Not affiliated with Nintendo.'},
+    'red_two': {
+        'name': 'Red Two', 'about': 'the PC port of Star Wars: Rogue Squadron II - Rogue Leader for the GameCube',
+        'url': 'https://github.com/gminustwo/red_two',
+        'kinds': {'look': ('Look', 'Looks', RED_TWO), 'gameplay': ('Gameplay', 'Gameplay', RED_TWO), 'textures': ('Texture pack', 'Texture packs', RED_TWO)},
+        'needs': 'mod.ini',
+        'line': 'Other looks, other ways to play and texture packs',
+        'how': 'In the game, open the menu and go to <b>Mods</b>: each one downloads, installs, goes on and off and comes off again there. They need '
+               'Red Two 1.7.1 or newer.',
+        'install': 'In Red Two 1.7.1 or newer: open the menu (F1, or Back and Start together), go to <b>Mods</b> and press <b>Download</b>. Or download it here '
+                   'and unpack the .zip into a folder with the mod\'s name in the game\'s <b>mods</b> folder (<b>NAME</b>); it is there at the next start.',
+        'remove': 'Select it on the same page and press X (Delete on a keyboard) twice. To leave it out for now, switch it off.',
+        'legal': 'Red Two needs your own copy of Rogue Leader. Not affiliated with Lucasfilm, Disney, Factor 5 or Nintendo.'}}
 WORDS = '.txt', '.md'                                   # may come with any of them
 LOGO = bytes.fromhex('24ffae51699aa221')                # every DS game has it at 0xC0
 
@@ -94,6 +108,9 @@ def check_zip(data, game, kind):
             raise Wrong(f'{e.filename} doesn\'t belong in a mod of the kind "{kind}"')
     if not good:
         raise Wrong('there is nothing for the game in its .zip')
+    needs = GAMES[game].get('needs')
+    if needs and needs not in [e.filename for e in entries]:
+        raise Wrong(f'there is no {needs} in its .zip (not in a folder there)')
 
 
 def read(game, mod):
