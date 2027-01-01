@@ -3,9 +3,9 @@
 
 GAME/ID/mod.json is a mod, with its .zip and pictures beside it (README.md says what goes in). The front page has the games. Each game has its
 own page, GAME/, with its mods, and GAME/catalog.json, which the program's own page with mods reads:
-{"format": 1, "mods": [{"id", "name", "author", "kind", "version", "date", "about", "url", "size", "sha256", "thumb", "page"}]}
+{"format": 1, "mods": [{"id", "name", "author", "kind", "version", "date", "about", "url", "size", "sha256", "thumb", "thumb_sha256", "page"}]}
 The three addresses in it are relative to the catalog's own. thumb is a .png of 640 x 360 with 8 bits a channel and opacity: the program
-reads no others."""
+reads no others. thumb_sha256 changes with it: a program that keeps the pictures sees that it needs the new one."""
 import hashlib
 import html
 import io
@@ -351,13 +351,16 @@ def main():
         for i, image in enumerate(m['images'], 1):
             fitted(image, WIDE).save(os.path.join(to, f'{i}.jpg'), quality=88, optimize=True)
         fitted(m['images'][0], THUMB).convert('RGBA').save(os.path.join(to, 'thumb.png'), optimize=True)
+        with open(os.path.join(to, 'thumb.png'), 'rb') as f:
+            m['thumb_sha256'] = hashlib.sha256(f.read()).hexdigest()
         with open(os.path.join(to, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(own_page(m))
     with open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(front(mods))
     for game in GAMES:
         listed = [{**{k: m[k] for k in ('id', 'name', 'author', 'kind', 'version', 'date', 'about')}, 'url': f'{m["id"]}/{m["file"].replace(" ", "%20")}',
-                   'size': len(m['data']), 'sha256': m['sha256'], 'thumb': f'{m["id"]}/thumb.png', 'page': f'{m["id"]}/'} for m in mods if m['game'] == game]
+                   'size': len(m['data']), 'sha256': m['sha256'], 'thumb': f'{m["id"]}/thumb.png', 'thumb_sha256': m['thumb_sha256'],
+                   'page': f'{m["id"]}/'} for m in mods if m['game'] == game]
         os.makedirs(os.path.join(out, game), exist_ok=True)
         shutil.copy(os.path.join(HERE, game, 'icon.svg'), os.path.join(out, game))
         with open(os.path.join(out, game, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
