@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The game's page here: a round visor over an orange ring. Drawn for it by hand; nothing of the game's own art. -->
+  <rect width="1024" height="1024" rx="200" fill="#160c08"/>
+  <circle cx="512" cy="512" r="372" fill="#3a1a0a" stroke="#ff8426" stroke-width="44"/>
+  <path d="M236 470 Q512 330 788 470 L704 636 Q512 560 320 636 Z" fill="#37c8f0" stroke="#bff2ff" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M300 474 Q512 380 660 424" fill="none" stroke="#eafcff" stroke-width="18" stroke-linecap="round" opacity="0.8"/>
+</svg>

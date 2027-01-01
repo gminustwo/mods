@@ -1,0 +1,17 @@
+{
+  "name": "Charge at Once",
+  "author": "rengar",
+  "kind": "gameplay",
+  "version": "1.0",
+  "date": "2026-12-31",
+  "about": "Hold fire and the beam charges right away, as on the GameCube",
+  "description": [
+    "With the Charge Beam, holding fire charges a shot right away, as in the GameCube game. The remaster fires a short burst first.",
+    "Tapping fire works as always."
+  ],
+  "file": "charge-at-once.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}

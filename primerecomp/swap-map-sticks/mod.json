@@ -1,0 +1,17 @@
+{
+  "name": "Swap Map Sticks",
+  "author": "rengar",
+  "kind": "controls",
+  "version": "1.0",
+  "date": "2026-12-31",
+  "about": "On the map, the left stick moves it and the right stick turns it",
+  "description": [
+    "On the map screen the left stick moves the map around and the right stick turns it, as the sticks move and look in play. The game has them the other way around.",
+    "The map's own prompts still show the game's sticks."
+  ],
+  "file": "swap-map-sticks.zip",
+  "pictures": [
+    "1.png"
+  ],
+  "ai": "Made with Claude."
+}
