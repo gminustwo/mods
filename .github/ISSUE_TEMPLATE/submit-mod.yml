@@ -65,7 +65,7 @@ body:
       options:
         - label: I made it, or have permission to share everything in it.
           required: true
-        - label: It has no ROM, save file, or models, textures, music or sounds taken from a game.
+        - label: It has no ROM, save file, or models, music or sounds taken from a game. Its textures are my own work or shared with their maker's permission; they may be based on the game's, but aren't the game's files as they are.
           required: true
         - label: It may be downloaded for free from this site and from inside the game.
           required: true
